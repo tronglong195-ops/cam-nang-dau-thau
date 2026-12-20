@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sơ đồ tư duy đấu thầu xây lắp</title>
 <meta name="claude:search" content="Sơ đồ tư duy tương tác về đấu thầu xây lắp qua mạng tại Việt Nam cho nhà thầu: sáu nhánh khung pháp lý, phân tích E-HSMT, năng lực kinh nghiệm, ghi biểu mẫu E-HSDT, nộp trên Hệ thống và đánh giá kết quả. Bấm để mở, thu từng nhánh, đọc giải thích ở thanh trên, tìm nhanh theo từ khóa, kèm dải mốc thời gian của một gói thầu. Nền giấy kẻ ô kiểu bản vẽ, nhánh màu, giống mind map.">
+<meta name="theme-color" content="#0f4fa8">
+<meta name="apple-mobile-web-app-title" content="Sơ đồ thầu">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +52,7 @@ header a{color:#fff}
 .dp .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--bp);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 .dp .acts a:focus-visible{outline:3px solid var(--y)}
 .dp .tx{grid-column:1}
-@media(max-width:640px){.dp{max-height:34vh}.dp .in{grid-template-columns:minmax(0,1fr)}.dp .acts{grid-row:auto;grid-column:1}.dp p{font-size:15px}}
+@media(max-width:640px){.dp{max-height:30vh;padding-block:10px}.dp .in{grid-template-columns:minmax(0,1fr);gap:4px}.dp .acts{grid-row:auto;grid-column:1}.dp p{font-size:15px}.dp h2{font-size:19px}.dp .kids{display:none}.dp .acts a{min-height:40px;font-size:14.5px}}
 .map{overflow-x:auto;padding:10px 0 24px}
 .stage{position:relative;margin:0 auto}
 #wires{position:absolute;left:0;top:0;pointer-events:none}
@@ -100,7 +103,7 @@ footer ul{columns:2 300px;padding-left:18px;margin:0 0 10px}
 <section class="mapw" aria-label="Sơ đồ tư duy">
 <div class="dp" id="dp" aria-live="polite"></div>
 <div class="map" id="map"><div class="stage" id="stage"><svg id="wires" aria-hidden="true"></svg><div id="nodes" role="tree" aria-label="Các nhánh đấu thầu xây lắp"></div></div></div>
-<p class="hint">Màn hình hẹp thì kéo ngang sơ đồ. Ô có số là còn nhánh con chưa mở.</p>
+<p class="hint">Trên điện thoại, bấm một nhánh thì sơ đồ tự cuộn tới nhánh đó; kéo ngang để xem thêm. Ô có số là còn nhánh con chưa mở.</p>
 </section>
 
 <section class="band time"><div class="in">
@@ -250,7 +253,7 @@ const render=()=>{
 
 const detail=()=>{
  const n=byId[sel],path=anc(n),br=path[1],a=br?br.a:'';
- const kidsTxt=(n.c||[]).length&&n.dep>0?`<p class="base">Gồm: ${n.c.map(k=>k.t).join(' · ')}</p>`:'';
+ const kidsTxt=(n.c||[]).length&&n.dep>0?`<p class="base kids">Gồm: ${n.c.map(k=>k.t).join(' · ')}</p>`:'';
  $('dp').style.setProperty('--c',br?B[br.br].c:'#ffc21a');
  $('dp').innerHTML=`<div class="in"><div class="crumb">${path.map(x=>x.t).join(' › ')}</div><div class="tx"><h2>${n.t.replace(/E-/g,'E\u2011')}</h2><p>${n.d||''}</p>${n.b?`<p class="base">Căn cứ: ${n.b}</p>`:''}${kidsTxt}</div><div class="acts"><a href="${CU}${a?'#'+a:''}">${a?'Xem phần này trong Cẩm nang':'Mở Cẩm nang'}</a></div></div>`;
 };
@@ -258,7 +261,7 @@ const detail=()=>{
 nodes.addEventListener('click',e=>{
  const el=e.target.closest('.nd');if(!el)return;const n=byId[el.id];
  if(n.dep>0&&(n.c||[]).length){open.has(n.id)?open.delete(n.id):open.add(n.id);}
- sel=n.id;render();detail();$(n.id).focus({preventScroll:true});
+ sel=n.id;render();detail();const el2=$(n.id);el2.focus({preventScroll:true});if(map.clientWidth<880)el2.scrollIntoView({block:'center',inline:'start'});
 });
 $('ex').addEventListener('click',()=>{all.forEach(n=>{if((n.c||[]).length)open.add(n.id);});render();});
 $('co').addEventListener('click',()=>{open.clear();open.add(T.id);render();});
