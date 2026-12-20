@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ tư duy đấu thầu xây lắp</title>
+<meta name="claude:search" content="Sơ đồ tư duy tương tác về đấu thầu xây lắp qua mạng tại Việt Nam cho nhà thầu: sáu nhánh khung pháp lý, phân tích E-HSMT, năng lực kinh nghiệm, ghi biểu mẫu E-HSDT, nộp trên Hệ thống và đánh giá kết quả. Bấm để mở, thu từng nhánh, đọc giải thích ở thanh trên, tìm nhanh theo từ khóa, kèm dải mốc thời gian của một gói thầu. Nền giấy kẻ ô kiểu bản vẽ, nhánh màu, giống mind map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1218);--ink:light-dark(#15191d,#e8edf2);--mut:light-dark(#4d5863,#a3afba);
+--bp:light-dark(#0f4fa8,#0b2f63);--paper:light-dark(#f3f7fd,#0f1722);--grid:light-dark(rgba(15,79,168,.09),rgba(156,193,255,.07));
+--line:light-dark(#d6dee7,#2a3746);--card:light-dark(#ffffff,#16202b);--y:#ffc21a;--bpt:light-dark(#0f4fa8,#9cc1ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0 0 .35em}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+p{margin:0 0 .7em;max-width:72ch}
+a{color:var(--bpt)}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1400px;margin:0 auto}
+header{background:var(--bp);color:#fff}
+header.band{padding-block:clamp(18px,2.6vw,34px)}
+header p{color:#dbe7f7}
+header a{color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.top>div{flex:1 1 420px}
+.tag{display:inline-block;background:var(--y);color:#15191d;font-weight:700;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--y);color:#15191d!important;font-weight:700;text-decoration:none}
+.back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ctl input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:0;width:min(100%,320px);background:#fff;color:#15191d}
+.ctl input:focus-visible{outline:3px solid var(--y)}
+.ctl button{all:unset;cursor:pointer;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:500}
+.ctl button:hover{background:rgba(255,255,255,.12)}
+.ctl button:focus-visible{outline:3px solid var(--y)}
+#qc{font-size:14.5px;color:var(--y);font-weight:700}
+.mapw{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.dp{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--c,#ffc21a) 14%,var(--bg));border-bottom:1px solid var(--line);padding:12px max(4vw,16px);max-height:42vh;overflow:auto}
+.dp .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:start}
+.crumb{grid-column:1/-1;font-size:13.5px;color:var(--mut)}
+.dp h2{font-size:clamp(20px,2.4vw,26px);margin:0}
+.dp p{margin:4px 0 0;font-size:16px}
+.dp .base{font-size:14px;color:var(--mut)}
+.dp .acts{grid-row:2/span 3;grid-column:2;align-self:center}
+.dp .acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--bp);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.dp .acts a:focus-visible{outline:3px solid var(--y)}
+.dp .tx{grid-column:1}
+@media(max-width:640px){.dp{max-height:34vh}.dp .in{grid-template-columns:minmax(0,1fr)}.dp .acts{grid-row:auto;grid-column:1}.dp p{font-size:15px}}
+.map{overflow-x:auto;padding:10px 0 24px}
+.stage{position:relative;margin:0 auto}
+#wires{position:absolute;left:0;top:0;pointer-events:none}
+#nodes{position:absolute;inset:0}
+.nd{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.3;border-radius:9px;padding:7px 10px;font-size:14.5px;background:var(--card);color:var(--ink);border:2px solid var(--c);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.nd:hover{box-shadow:0 4px 14px rgba(15,79,168,.18)}
+.nd:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.nd.d0{background:var(--y);color:#15191d;border-color:#15191d;font-size:18px;font-weight:800;padding:14px 16px;border-radius:14px;justify-content:center;text-align:center}
+.nd.d1{background:var(--c);color:var(--f);border-color:var(--c);font-weight:700;font-size:15.5px;padding:10px 12px;border-radius:11px}
+.nd.d3{border-width:1px;font-size:14px;padding:6px 9px}
+.nd.sel{outline:3px solid var(--y);outline-offset:2px;box-shadow:0 0 0 6px rgba(255,194,26,.25)}
+.nd.hit:not(.d0):not(.d1){background:#fff1b8;color:#15191d}
+.nd.d1.hit{box-shadow:0 0 0 4px #fff1b8}
+.tg{flex:none;font-size:12.5px;font-weight:700;min-width:26px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:inherit}
+.d1 .tg{background:rgba(255,255,255,.22)}
+.hint{font-size:13.5px;color:var(--mut);text-align:center;padding:0 16px 14px;margin:0 auto}
+.time{background:var(--bg)}
+.tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:18px;border-top:4px solid var(--bp)}
+.tr div{position:relative;padding:16px 10px 0 0}
+.tr div::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--y);border:3px solid var(--bp)}
+.tr b{display:block;font-size:15.5px;line-height:1.25}
+.tr em{display:block;font-style:normal;font-weight:800;color:var(--bpt);font-size:15px;margin:4px 0}
+.tr span{display:block;font-size:13.5px;color:var(--mut);line-height:1.4}
+@media(max-width:900px){.tr{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--bp);margin-left:8px}.tr div{padding:0 0 16px 20px}.tr div::before{top:2px;left:-10px}}
+footer{background:var(--bp);color:#dbe7f7;font-size:14.5px}
+footer a{color:#fff}
+footer ul{columns:2 300px;padding-left:18px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div class="top">
+<div>
+<span class="tag">Nhà thầu dự thầu · rà soát 20/12/2026</span>
+<h1>Sơ đồ tư duy đấu thầu xây lắp qua mạng</h1>
+<p>Sáu nhánh việc của nhà thầu trên một trang, mỗi ô có giải thích và căn cứ.</p>
+</div>
+<a class="back" href="index.html">Mở Cẩm nang chi tiết</a>
+</div>
+<div class="ctl">
+<input type="search" id="q" placeholder="Tìm: bảo lãnh, 330.000, Mẫu 03..." aria-label="Tìm trong sơ đồ">
+<span id="qc" aria-live="polite"></span>
+<button type="button" id="ex">Mở tất cả</button>
+<button type="button" id="co">Chỉ nhánh chính</button>
+</div>
+</div></header>
+
+<section class="mapw" aria-label="Sơ đồ tư duy">
+<div class="dp" id="dp" aria-live="polite"></div>
+<div class="map" id="map"><div class="stage" id="stage"><svg id="wires" aria-hidden="true"></svg><div id="nodes" role="tree" aria-label="Các nhánh đấu thầu xây lắp"></div></div></div>
+<p class="hint">Màn hình hẹp thì kéo ngang sơ đồ. Ô có số là còn nhánh con chưa mở.</p>
+</section>
+
+<section class="band time"><div class="in">
+<h2>Đồng hồ một gói thầu: tám mốc không được trễ</h2>
+<p>Tính từ ngày phát hành E-HSMT đến ký hợp đồng, theo Luật 22/2023, NĐ 214/2025 và TT 79/2025. Ngày cụ thể của từng gói ghi trong E-TBMT.</p>
+<div class="tr" id="tr"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+<p>Nội dung đầy đủ, công cụ tự kiểm năng lực và checklist tích được: <a href="index.html">Cẩm nang đấu thầu xây lắp</a>.</p>
+<p>Nguồn đã đối chiếu:</p>
+<ul>
+<li><a href="https://cdn.nhansu.vn/uploads/img/HNH/TT-79-2025-TT-BTC.pdf">TT 79/2025/TT-BTC</a></li>
+<li><a href="https://cdn.haiphong.gov.vn/gov-hpg/6874/tintuc/2025/8/nghi-dinh-214-4.8.2025.signed638921834575839494.pdf">NĐ 214/2025/NĐ-CP</a></li>
+<li><a href="https://hethongphapluat.com/nghi-dinh-214-2025-nd-cp-huong-dan-luat-dau-thau-ve-lua-chon-nha-thau/khoan-9-dieu-14">Khoản 9 Điều 14 NĐ 214/2025: chi phí trên Hệ thống</a></li>
+<li><a href="https://viettel-ca.com/ky-so-nop-e-hsdt-mang-dau-thau-quoc-gia/">Viettel-CA: ký số, nộp E-HSDT</a></li>
+</ul>
+<p>Số liệu là khung chung của văn bản; con số chính thức của từng gói luôn lấy theo E-TBMT và E-HSMT.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CU='index.html';
+const B=[{c:'#1f5fbf',f:'#fff'},{c:'#e3a600',f:'#15191d'},{c:'#1b7a3a',f:'#fff'},{c:'#c62828',f:'#fff'},{c:'#0a7c86',f:'#fff'},{c:'#5b3fb0',f:'#fff'}];
+const T={t:'Đấu thầu xây lắp qua mạng',d:'Sáu mảng việc của nhà thầu, từ đọc văn bản đến ký hợp đồng. Bấm từng nhánh để mở, bấm ô bất kỳ để đọc giải thích ở đây.',c:[
+{t:'Khung pháp lý',a:'phap-ly',d:'Gói phát hành E-HSMT trước 01/3/2027 làm theo Luật 22/2023 và các văn bản hướng dẫn hiện hành; từ 01/3/2027 áp dụng Luật Đấu thầu 60/2026.',c:[
+{t:'Luật Đấu thầu 22/2023',d:'Luật gốc áp dụng đến 28/02/2027. Quy định bảo đảm dự thầu 1 đến 3% giá gói, bảo đảm thực hiện hợp đồng 2 đến 10%, kiến nghị trong 10 ngày.',b:'Luật 22/2023/QH15'},
+{t:'NĐ 214/2025, sửa bởi NĐ 349/2026',d:'Hướng dẫn chi tiết lựa chọn nhà thầu. NĐ 349 (hiệu lực 09/9/2026) nâng hạn mức chỉ định thầu xây lắp lên 5 tỷ đồng, HSDT chỉ nêu phần việc và giá trị thầu phụ.',b:'NĐ 214/2025/NĐ-CP; NĐ 349/2026/NĐ-CP'},
+{t:'TT 79/2025/TT-BTC',d:'Mẫu E-HSMT và đăng tải thông tin trên Hệ thống, hiệu lực 04/8/2025. Xây lắp dùng Mẫu 3A (một giai đoạn một túi), 3B (một giai đoạn hai túi), 3C (E-HSMST).',b:'Điều 4 TT 79/2025/TT-BTC'},
+{t:'TT 134/2026/TT-BTC',d:'Thay TT 80/2025, hiệu lực 09/9/2026. Sửa mẫu bảo lãnh dự thầu 04A, 04B cho E-HSMT phát hành từ ngày này.',b:'TT 134/2026/TT-BTC'},
+{t:'NĐ 212/2026 về năng lực',d:'Từ 01/7/2026 bỏ chứng chỉ năng lực tổ chức, nhà thầu tự công khai thông tin trên csdlhdxd.gov.vn. Chỉ huy trưởng không cần chứng chỉ hành nghề.',b:'NĐ 212/2026/NĐ-CP'},
+{t:'Luật 60/2026 từ 01/3/2027',d:'Thay Luật 22/2023. Nghị định, thông tư hướng dẫn chưa ban hành tại thời điểm rà soát; cần theo dõi trước khi dự các gói phát hành từ tháng 3/2027.',b:'Luật Đấu thầu 60/2026/QH16'}
+]},
+{t:'Phân tích E-HSMT',a:'phan-tich',d:'Trong 48 giờ đầu phải ra phiếu phân tích và quyết định theo hay bỏ gói. Đọc Chương III trước, Chương I sau cùng.',c:[
+{t:'Thứ tự đọc 48 giờ',d:'Đọc theo thứ tự quyết định thắng thua: con số của gói, tiêu chí loại, khối lượng, dòng tiền, rồi mới tới biểu mẫu và chỉ dẫn.',c:[
+{t:'Chương II: con số của gói',d:'Giá gói thầu, loại hợp đồng, thời gian thực hiện, hiệu lực E-HSDT, giá trị và hiệu lực bảo đảm dự thầu, có cho liên danh, thầu phụ không.'},
+{t:'Chương III: tiêu chí loại',d:'Mục 1 hợp lệ, Mục 2 năng lực kinh nghiệm, Mục 3 kỹ thuật, Mục 4 tài chính, Mục 5 phương án thay thế. Đây là chỗ biết mình có đủ điều kiện hay không.'},
+{t:'Chương V và bản vẽ: đo bóc',d:'Đo bóc lại từ bản vẽ hoặc mô hình Revit, đối chiếu bảng khối lượng mời thầu. Sai khác thì gửi làm rõ, không tự sửa bảng.'},
+{t:'Chương VII: dòng tiền',d:'Tạm ứng, số đợt và thời hạn thanh toán, điều chỉnh giá, phạt chậm tiến độ, bảo hành. Tạm ứng thấp, thanh toán chậm thì cộng chi phí vốn vào giá.'},
+{t:'Chương IV và I: biểu mẫu, chỉ dẫn',d:'Danh mục biểu mẫu dự thầu, mẫu nào là webform. Chương I là phần cố định của mẫu, đọc để nắm khung.'}
+]},
+{t:'Phiếu phân tích 20 dòng',d:'Một trang cho mỗi gói: mã TBMT, đóng thầu, hạn làm rõ, giá gói, loại hợp đồng, bảo đảm, tiêu chí năng lực, nhân sự, thiết bị, tạm ứng, thanh toán... Gửi cho cả tổ lập hồ sơ trước khi giao việc.'},
+{t:'Gửi câu hỏi làm rõ',d:'Gửi trên Hệ thống tối thiểu 3 ngày làm việc trước đóng thầu. Chủ đầu tư trả lời tối thiểu 2 ngày làm việc trước đóng thầu. Câu trả lời là căn cứ ràng buộc.',b:'Điều 18 TT 79/2025/TT-BTC'},
+{t:'Quyết định theo hay bỏ',d:'So tiêu chí Chương III với năng lực thật của công ty. Thiếu một tiêu chí thì cân nhắc liên danh hoặc bỏ gói, đừng lập hồ sơ rồi mới phát hiện.'}
+]},
+{t:'Năng lực, kinh nghiệm',a:'tu-kiem',d:'Chấm đạt hoặc không đạt, kê trên webform. Dùng công cụ Tự kiểm năng lực trong Cẩm nang để thử với giá gói cụ thể.',c:[
+{t:'Doanh thu bình quân',d:'Yêu cầu thường = (giá gói ÷ số năm thực hiện) × k, k thường 1,5; thời gian dưới 12 tháng thì = giá gói × k. Không gồm VAT. Hệ thống tự đánh giá theo số kê khai.',b:'Chương III Mục 2 E-HSMT'},
+{t:'Nguồn lực tài chính',d:'Yêu cầu thường = t × (giá gói ÷ số tháng thực hiện), t thường 3. Chứng minh bằng tài sản thanh khoản, tiền gửi, cam kết tín dụng ghi tên gói.',b:'Chương III Mục 2 E-HSMT'},
+{t:'Hợp đồng tương tự',d:'N hợp đồng, mỗi hợp đồng tối thiểu V; khoảng 50% giá trị phần xây lắp nếu chỉ yêu cầu 1 hợp đồng. Tính theo ngày nghiệm thu hoàn thành, chỉ phần công ty trực tiếp làm.',b:'Ghi chú Mẫu 3A'},
+{t:'Kết quả tài chính',d:'Giá trị tài sản ròng không âm, số liệu khớp báo cáo tài chính đã nộp cơ quan thuế, đúng số năm E-HSMT yêu cầu.'},
+{t:'Lịch sử hợp đồng',d:'Kê trung thực hợp đồng không hoàn thành do lỗi nhà thầu. Kết quả thực hiện hợp đồng được công khai trên Hệ thống nên tổ chuyên gia đối chiếu được.'},
+{t:'Thiếu thì liên danh',d:'Mỗi thành viên phải đáp ứng năng lực tương ứng phần việc của mình trong thỏa thuận liên danh. Chia phần việc theo thế mạnh thật.'}
+]},
+{t:'Ghi biểu mẫu E-HSDT',a:'bieu-mau',d:'Bốn nhóm biểu mẫu. Nhóm hợp lệ sai là loại ngay và không được bổ sung sau đóng thầu.',c:[
+{t:'Nhóm hợp lệ',d:'Sai một chi tiết là loại ở tầng đầu tiên.',c:[
+{t:'Đơn dự thầu (webform)',d:'Hệ thống tự trích xuất từ webform. Hiệu lực bằng hoặc dài hơn yêu cầu, tiến độ bằng hoặc ngắn hơn, không kèm điều kiện bất lợi cho chủ đầu tư, ký số đúng người có thẩm quyền.'},
+{t:'Giấy ủy quyền',d:'Cần khi người ký số không phải người đại diện theo pháp luật. Phải nêu quyền ký hồ sơ dự thầu, còn thời hạn.'},
+{t:'Thỏa thuận liên danh (Mẫu 03)',d:'Thành viên đứng đầu, phần việc và tỷ lệ % của từng thành viên cộng đủ 100%, khớp với webform, đủ chữ ký các bên.'},
+{t:'Bảo đảm dự thầu (04A/04B)',d:'Đúng tên gói, bên thụ hưởng, giá trị, hiệu lực (tối thiểu hiệu lực E-HSDT cộng 30 ngày). Không ký trước ngày phát hành E-HSMT, không kèm điều kiện. Scan hoặc bảo lãnh điện tử.',b:'Điều 27 TT 79/2025; TT 134/2026'}
+]},
+{t:'Nhóm năng lực',d:'Kê trên webform, file đính kèm để chứng minh. Webform là thông tin chính thức.',c:[
+{t:'Hợp đồng tương tự + nghiệm thu',d:'Hợp đồng, biên bản nghiệm thu hoàn thành, thanh lý hoặc xác nhận chủ đầu tư. Kê sai có thể bị xử lý gian lận.'},
+{t:'Báo cáo tài chính, doanh thu',d:'Đúng các năm yêu cầu, khớp báo cáo đã nộp thuế, doanh thu không gồm VAT.'},
+{t:'Cam kết tín dụng',d:'Ghi rõ tên gói, giá trị, hiệu lực suốt thời gian thực hiện hợp đồng. Xin cùng lúc với bảo lãnh dự thầu.'}
+]},
+{t:'Nhóm kỹ thuật',d:'Trả lời đúng từng tiêu chí đạt/không đạt của Chương III.',c:[
+{t:'Nhân sự chủ chốt',d:'Đủ vị trí, số năm kinh nghiệm, công trình tương tự. Không kê một người cho nhiều gói có thời gian chồng nhau. Chỉ huy trưởng không cần chứng chỉ hành nghề từ 01/7/2026.'},
+{t:'Thiết bị chủ yếu',d:'Sở hữu: hóa đơn, đăng ký, đăng kiểm. Đi thuê: hợp đồng nguyên tắc kèm chứng minh sở hữu của bên cho thuê. Cần trục, vận thăng phải còn kiểm định.'},
+{t:'Biện pháp thi công',d:'Mặt bằng tổ chức thi công, tiến độ, quản lý chất lượng, an toàn, môi trường bám đặc điểm của gói. Đặt bảng đối chiếu tiêu chí ở đầu file.'}
+]},
+{t:'Nhóm giá',d:'Sửa lỗi theo đơn giá, nên đơn giá phải đúng từng dòng.',c:[
+{t:'Bảng giá Mẫu 11A–11E',d:'Khớp 100% danh mục, đơn vị, khối lượng của bảng mời thầu. Không bỏ trống đơn giá, không tự sửa khối lượng.'},
+{t:'Phân tích đơn giá',d:'Nếu E-HSMT yêu cầu: vật liệu, nhân công, máy theo định mức; giá vật liệu theo công bố giá hoặc báo giá có ngày. Chuẩn bị giải trình nếu giá thấp khác thường.'},
+{t:'Thầu phụ',d:'Chỉ nêu phần việc và giá trị dự kiến, không bắt nêu tên thầu phụ.',b:'NĐ 349/2026'}
+]}
+]},
+{t:'Nộp trên Hệ thống',a:'nop',d:'Webform là hồ sơ chính thức, file đính kèm là chứng minh. Chỉ tính là đã nộp khi Hệ thống báo thành công.',c:[
+{t:'Chứng thư số và Agent',d:'Chứng thư số còn hạn, đã đăng ký trên Hệ thống (SHA-1 không còn được hỗ trợ). Cài và bật VNeGP Client Agent bản mới nhất. Thử trước đóng thầu ít nhất 1 ngày.'},
+{t:'Cập nhật hồ sơ năng lực',d:'Nhà thầu tự cập nhật năng lực, kinh nghiệm, xác thực bằng chữ ký số và chịu trách nhiệm về tính chính xác. Webform lấy dữ liệu từ đây.',b:'Điều 11 TT 79/2025'},
+{t:'Webform đến khi tích xanh',d:'Nhập mã TBMT (bỏ đuôi -00, -01), chọn độc lập hay liên danh, kê từng biểu mẫu đến khi có dấu tích xanh.',b:'Điều 27 TT 79/2025'},
+{t:'File đính kèm',d:'Tối đa 10 tệp, mỗi tệp không quá 300 MB; pdf, doc(x), xls(x), zip, rar, jpg, png. Tệp hỏng, có mật khẩu hoặc nhiễm virus không được đánh giá.'},
+{t:'Ký số và xác nhận',d:'Đọc kỹ cảnh báo của Hệ thống về giá, bảo đảm. Nhập PIN; sai nhiều lần có thể khóa token. Rút, sửa, nộp lại được trước đóng thầu.'},
+{t:'E-HSMT sửa đổi: nộp lại',d:'Nếu E-HSMT bị sửa sau khi đã nộp thì phải nộp lại; hồ sơ nộp trước thời điểm sửa đổi sẽ không được mở.'},
+{t:'Chi phí',d:'Các khoản chi phí trên Hệ thống, đã gồm VAT.',b:'Khoản 9 Điều 14 NĐ 214/2025',c:[
+{t:'Nộp E-HSDT 330.000đ',d:'Mỗi gói đấu thầu rộng rãi, hạn chế. Chào hàng cạnh tranh 220.000đ.'},
+{t:'Duy trì 330.000đ/năm',d:'Chi phí duy trì tài khoản nhà thầu, nộp từ năm thứ hai sau năm đăng ký.'},
+{t:'Trúng thầu 0,022%',d:'Bằng 0,022% giá trúng thầu, tối đa 2,2 triệu đồng.'}
+]}
+]},
+{t:'Đánh giá và kết quả',a:'danh-gia',d:'Tổ chuyên gia lọc qua bốn tầng, rớt tầng nào dừng ở đó. Sau đó là làm rõ, kết quả, kiến nghị và ký hợp đồng.',c:[
+{t:'Bốn tầng loại',d:'Thứ tự đánh giá gói một giai đoạn một túi hồ sơ.',c:[
+{t:'Tầng 1: Hợp lệ',d:'Đơn dự thầu, bảo đảm dự thầu, liên danh, tư cách hợp lệ, không bị tạm ngừng trên Hệ thống.'},
+{t:'Tầng 2: Năng lực',d:'Hợp đồng tương tự, doanh thu, tài chính, lịch sử hợp đồng. Đạt hoặc không đạt.'},
+{t:'Tầng 3: Kỹ thuật',d:'Biện pháp, tiến độ, nhân sự, thiết bị. Xây lắp thường chấm đạt hoặc không đạt.'},
+{t:'Tầng 4: Giá, xếp hạng',d:'Sửa lỗi, hiệu chỉnh sai lệch, trừ giảm giá, ưu đãi rồi xếp hạng.',b:'Điều 26 NĐ 214/2025'}
+]},
+{t:'Sửa lỗi theo đơn giá',d:'Đơn giá và thành tiền lệch nhau thì lấy đơn giá. Trống đơn giá thì coi như đã phân bổ vào hạng mục khác. Thiếu hạng mục thì hiệu chỉnh cộng thêm khi xếp hạng.',b:'Điều 31 NĐ 214/2025'},
+{t:'Phương pháp giá',d:'E-HSMT chọn một trong ba phương pháp.',c:[
+{t:'Giá thấp nhất',d:'Phổ biến với gói xây lắp thông thường.'},
+{t:'Giá đánh giá',d:'Quy tiến độ, chi phí vận hành về cùng mặt bằng tiền rồi so.'},
+{t:'Kỹ thuật và giá',d:'Điểm kỹ thuật có trọng số; biện pháp và nhân sự ảnh hưởng thẳng đến kết quả.'}
+]},
+{t:'Làm rõ E-HSDT',d:'Bên mời thầu cho tối thiểu 3 ngày làm việc. Không được thay đổi nội dung cơ bản, không đổi giá. Tài liệu có từ trước đóng thầu thì bổ sung được.',b:'Điều 30 NĐ 214/2025'},
+{t:'Kiến nghị trong 10 ngày',d:'Không đồng ý kết quả thì gửi kiến nghị trong 10 ngày kể từ ngày kết quả được đăng tải.',b:'Điều 89 Luật 22/2023'},
+{t:'Ký hợp đồng',d:'Thương thảo, hoàn thiện hợp đồng, nộp bảo đảm thực hiện hợp đồng 2 đến 10% giá hợp đồng theo Chương VII.'},
+{t:'Uy tín nhà thầu',d:'Nhà thầu nằm trong danh sách vi phạm phải nộp bảo đảm dự thầu gấp 3 lần trong 2 năm.',b:'Khoản 2 Điều 20 NĐ 214/2025'}
+]}
+]};
+
+let n0=0;const all=[],byId={};
+const walk=(n,p,dep,br)=>{n.id='n'+(n0++);n.p=p;n.dep=dep;n.br=br;all.push(n);byId[n.id]=n;(n.c||[]).forEach((k,i)=>walk(k,n,dep+1,dep===0?i:br));};
+walk(T,null,0,-1);
+const map=$('map'),stage=$('stage'),nodes=$('nodes'),wires=$('wires');
+const open=new Set([T.id]);
+if(map.clientWidth>=880)T.c.forEach(b=>open.add(b.id));
+let sel=T.id,hits=new Set();
+const anc=n=>{const a=[];while(n){a.unshift(n);n=n.p;}return a;};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+const vis=()=>{const o=[];const go=n=>{o.push(n);if(open.has(n.id))(n.c||[]).forEach(go);};go(T);return o;};
+
+const render=()=>{
+ const wide=map.clientWidth>=880;
+ const ws=wide?[210,196,210,206]:[160,156,172,180];
+ const V=vis();
+ nodes.innerHTML=V.map(n=>{const b=B[n.br]||{c:'#15191d',f:'#15191d'},k=(n.c||[]).length,o=open.has(n.id);
+  return `<button type="button" role="treeitem" class="nd d${n.dep}${n.id===sel?' sel':''}${hits.has(n.id)?' hit':''}" id="${n.id}" style="width:${ws[n.dep]}px;--c:${b.c};--f:${b.f}"${k&&n.dep?` aria-expanded="${o}"`:''}><span>${n.t.replace(/E-/g,'E\u2011')}</span>${k&&n.dep?`<span class="tg">${o?'−':'+'+k}</span>`:''}</button>`;}).join('');
+ const H={};V.forEach(n=>H[n.id]=$(n.id).offsetHeight);
+ const GX=wide?38:26,GY=8,GB=18;
+ const kids=n=>open.has(n.id)?(n.c||[]):[];
+ const sub=n=>{const k=kids(n),g=n.dep===0?GB:GY;const s=k.length?k.reduce((a,c)=>a+sub(c),0)+g*(k.length-1):0;return n._s=Math.max(H[n.id],s);};
+ const R=wide?kids(T).slice(0,3):kids(T),L=wide?kids(T).slice(3):[];
+ const side=a=>a.reduce((s,c)=>s+sub(c),0)+GB*Math.max(0,a.length-1);
+ const hR=side(R),hL=side(L),tot=Math.max(hR,hL,H[T.id]);
+ const P={};
+ const place=(n,x,top,dir)=>{P[n.id]={x,y:top+n._s/2-H[n.id]/2,w:ws[n.dep],h:H[n.id],dir};const k=kids(n);if(!k.length)return;const s=k.reduce((a,c)=>a+c._s,0)+GY*(k.length-1);let y=top+(n._s-s)/2;k.forEach(c=>{place(c,dir>0?x+ws[n.dep]+GX:x-GX-ws[c.dep],y,dir);y+=c._s+GY;});};
+ P[T.id]={x:0,y:tot/2-H[T.id]/2,w:ws[0],h:H[T.id],dir:0};
+ let y=(tot-hR)/2;R.forEach(b=>{place(b,ws[0]+GX,y,1);y+=b._s+GB;});
+ y=(tot-hL)/2;L.forEach(b=>{place(b,-GX-ws[1],y,-1);y+=b._s+GB;});
+ const pad=18;let mn=Infinity,mx=-Infinity;V.forEach(n=>{const p=P[n.id];mn=Math.min(mn,p.x);mx=Math.max(mx,p.x+p.w);});
+ const cw=mx-mn+pad*2,W=Math.max(cw,map.clientWidth),off=(W-cw)/2,Ht=tot+pad*2;
+ stage.style.width=W+'px';stage.style.height=Ht+'px';
+ V.forEach(n=>{const p=P[n.id];p.x+=pad-mn+off;p.y+=pad;const el=$(n.id);el.style.left=p.x+'px';el.style.top=p.y+'px';});
+ wires.setAttribute('width',W);wires.setAttribute('height',Ht);wires.setAttribute('viewBox',`0 0 ${W} ${Ht}`);
+ wires.innerHTML=V.filter(n=>n.p).map(n=>{const a=P[n.p.id],b=P[n.id],d=b.dir;const x1=d>0?a.x+a.w:a.x,y1=a.y+a.h/2,x2=d>0?b.x:b.x+b.w,y2=b.y+b.h/2,xm=(x1+x2)/2;return `<path d="M${x1} ${y1}C${xm} ${y1} ${xm} ${y2} ${x2} ${y2}" stroke="${B[n.br].c}" stroke-width="${[0,4,2.4,1.6][n.dep]}" fill="none" stroke-linecap="round" opacity=".85"/>`;}).join('');
+};
+
+const detail=()=>{
+ const n=byId[sel],path=anc(n),br=path[1],a=br?br.a:'';
+ const kidsTxt=(n.c||[]).length&&n.dep>0?`<p class="base">Gồm: ${n.c.map(k=>k.t).join(' · ')}</p>`:'';
+ $('dp').style.setProperty('--c',br?B[br.br].c:'#ffc21a');
+ $('dp').innerHTML=`<div class="in"><div class="crumb">${path.map(x=>x.t).join(' › ')}</div><div class="tx"><h2>${n.t.replace(/E-/g,'E\u2011')}</h2><p>${n.d||''}</p>${n.b?`<p class="base">Căn cứ: ${n.b}</p>`:''}${kidsTxt}</div><div class="acts"><a href="${CU}${a?'#'+a:''}">${a?'Xem phần này trong Cẩm nang':'Mở Cẩm nang'}</a></div></div>`;
+};
+
+nodes.addEventListener('click',e=>{
+ const el=e.target.closest('.nd');if(!el)return;const n=byId[el.id];
+ if(n.dep>0&&(n.c||[]).length){open.has(n.id)?open.delete(n.id):open.add(n.id);}
+ sel=n.id;render();detail();$(n.id).focus({preventScroll:true});
+});
+$('ex').addEventListener('click',()=>{all.forEach(n=>{if((n.c||[]).length)open.add(n.id);});render();});
+$('co').addEventListener('click',()=>{open.clear();open.add(T.id);render();});
+const search=()=>{
+ const q=norm($('q').value.trim());hits=new Set();
+ if(q.length>=2)all.forEach(n=>{if(norm(n.t+' '+(n.d||'')+' '+(n.b||'')).includes(q)){hits.add(n.id);let p=n.p;while(p){open.add(p.id);p=p.p;}}});
+ $('qc').textContent=q.length>=2?(hits.size?hits.size+' kết quả, Enter để xem':'Không thấy'):'';
+ render();
+};
+$('q').addEventListener('input',search);
+$('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const f=all.find(n=>hits.has(n.id));if(!f)return;sel=f.id;render();detail();$(f.id).scrollIntoView({block:'center',inline:'center'});});
+
+const tr=[
+["Phát hành E-HSMT","Ngày 0","Tải E-HSMT, lập phiếu phân tích trong 48 giờ."],
+["Hạn sửa đổi E-HSMT","≥10 ngày trước đóng thầu","Chủ đầu tư sửa muộn hơn thì phải gia hạn đóng thầu."],
+["Hạn gửi làm rõ","≥3 ngày làm việc trước đóng thầu","Chủ đầu tư trả lời ≥2 ngày làm việc trước đóng thầu."],
+["Đóng thầu","≥18 ngày sau phát hành","Đấu thầu rộng rãi trong nước. Nộp nội bộ trước 1 ngày."],
+["Mở thầu","Trong 2 giờ","Biên bản mở thầu công khai trên Hệ thống."],
+["Đánh giá, làm rõ","≥3 ngày làm việc mỗi lần","Trả lời làm rõ đúng hạn, không đổi giá."],
+["Đăng kết quả","Kiến nghị trong 10 ngày","Kể từ ngày kết quả được đăng tải."],
+["Ký hợp đồng","Bảo đảm 2–10%","Nộp bảo đảm thực hiện hợp đồng theo Chương VII."]
+];
+$('tr').innerHTML=tr.map(s=>`<div><b>${s[0]}</b><em>${s[1]}</em><span>${s[2]}</span></div>`).join('');
+
+let lastW=0;
+const ro=new ResizeObserver(()=>{const w=map.clientWidth;if(Math.abs(w-lastW)>2){lastW=w;render();}});
+ro.observe(map);
+render();detail();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+
+addEventListener('claude:export',e=>e.detail.setRows('#nodes',all.filter(n=>n.dep>0).map(n=>({"Nhánh":anc(n).slice(1).map(x=>x.t).join(' › '),"Giải thích":n.d||'',"Căn cứ":n.b||''}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
